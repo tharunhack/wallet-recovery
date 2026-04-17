@@ -1,0 +1,17 @@
+{
+  "name": "electron-vault-recovery",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^26.0.0"
+  },
+  "dependencies": {
+    "bip39": "^3.0.4",
+    "hdkey": "^2.1.0",
+    "sjcl": "^1.0.8",
+    "secrets.js-grempe": "^1.1.0"
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Generate RSA Key</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">PIWALLET</div>
+    <div class="nav">
+    <button class="nav-btn" onclick="location.href='index.html'">
+      Recover Wallet
+    </button>
+
+    <button class="nav-btn active">
+      Generate RSA Key
+    </button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <h1>Generate RSA Key</h1>
+    <p class="desc">
+      The private key will be encrypted using your password.
+    </p>
+
+    <div class="card">
+      <label>Password</label>
+      <input type="text" id="password" />
+
+      <button id="generateBtn" class="primary-btn">
+        Generate RSA Key Pair
+      </button>
+    </div>
+
+    <div id="result" class="hidden">
+  <div class="card">
+    <h3>Public Key</h3>
+    <textarea id="publicKey" readonly></textarea>
+    <button class="primary-btn" onclick="copyPublicKey()">Copy</button>
+  </div>
+
+  <div class="card">
+    <h3>Encrypted Private Key</h3>
+    <textarea id="privateKey" readonly></textarea>
+    <button class="primary-btn" onclick="downloadPrivateKey()">Download</button>
+  </div>
+</div>
+  </main>
+</div>
+
+<script src="./generate-rsa.js"></script>
+</body>
+</html>

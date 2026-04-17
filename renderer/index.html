@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Vault Recovery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <div class="sidebar">
+      <div class="logo">
+        <span>PIWALLET</span>
+      </div>
+      <div class="nav">
+        <button class="nav-btn active" onclick="location.href='index.html'">Recover Wallet</button>
+        <button class="nav-btn" onclick="location.href='generate-rsa.html'">Generate RSA Key</button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+      <h1>Recover wallet with RSA key provided by client.</h1>
+      <p class="desc">
+        You can use this offline tool to generate a master xPriv for your wallet.
+        You will need to provide the Backup Data File, the RSA Private Key,
+        and the RSA Key Password.
+      </p>
+
+      <div class="row">
+        <label for="backup1">Backup File 1:</label>
+        <label class="file-btn" for="backup1">Choose File</label>
+        <span class="file-path" id="backup1-path">No file chosen</span>
+        <input type="file" id="backup1" />
+      </div>
+
+      <div class="row">
+        <label for="backup2">Backup File 2:</label>
+        <label class="file-btn" for="backup2">Choose File</label>
+        <span class="file-path" id="backup2-path">No file chosen</span>
+        <input type="file" id="backup2" />
+      </div>
+
+      <div class="row">
+        <label for="privateKeyFile">Encrypted RSA Private Key:</label>
+        <label class="file-btn" for="privateKeyFile">Choose File</label>
+        <span class="file-path" id="privateKeyFile-path">No file chosen</span>
+        <input type="file" id="privateKeyFile" />
+      </div>
+
+      <div class="row">
+        <label for="password">Private Key Password:</label>
+        <input type="text" id="password" />
+      </div>
+
+      <button class="primary-btn" id="recoverBtn">Recover Wallet</button>
+
+      <h2>Output</h2>
+      <textarea id="output" readonly></textarea>
+    </div>
+  </div>
+
+  <script src="./renderer.js"></script>
+  <script>
+    // Show selected file names
+    const fileInputs = ["backup1", "backup2", "privateKeyFile"];
+    fileInputs.forEach(id => {
+      const input = document.getElementById(id);
+      const pathSpan = document.getElementById(`${id}-path`);
+      input.addEventListener("change", () => {
+        pathSpan.textContent = input.files[0]?.name || "No file chosen";
+      });
+    });
+  </script>
+</body>
+</html>
